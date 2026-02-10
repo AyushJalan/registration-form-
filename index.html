@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Validation Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      width: 350px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Registration Form</h2>
+  <form onsubmit="return validateForm()">
+
+    <label>Name</label>
+    <input type="text" id="name">
+    <div class="error" id="nameError"></div>
+
+    <label>Mobile Number</label>
+    <input type="text" id="mobile">
+    <div class="error" id="mobileError"></div>
+
+    <label>Email Address</label>
+    <input type="text" id="email">
+    <div class="error" id="emailError"></div>
+
+    <label>Password</label>
+    <input type="password" id="password">
+    <div class="error" id="passwordError"></div>
+
+    <label>Confirm Password</label>
+    <input type="password" id="confirmPassword">
+    <div class="error" id="confirmPasswordError"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  function validateForm() {
+    let valid = true;
+
+    document.querySelectorAll(".error").forEach(e => e.innerHTML = "");
+
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Name
+    if (name === "") {
+      document.getElementById("nameError").innerHTML = "Name is required";
+      valid = false;
+    }
+
+    // Mobile
+    if (!/^[0-9]{10}$/.test(mobile)) {
+      document.getElementById("mobileError").innerHTML = "Enter valid 10-digit mobile number";
+      valid = false;
+    }
+
+    // Email
+    if (!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email)) {
+      document.getElementById("emailError").innerHTML = "Enter valid email address";
+      valid = false;
+    }
+
+    // Password (NEW RULES)
+    const passwordPattern = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+    if (!passwordPattern.test(password)) {
+      document.getElementById("passwordError").innerHTML =
+        "Password must be at least 8 characters, include 1 capital letter and 1 number";
+      valid = false;
+    }
+
+    // Confirm Password
+    if (password !== confirmPassword) {
+      document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match";
+      valid = false;
+    }
+
+    if (valid) {
+      alert("Form submitted successfully!");
+    }
+
+    return valid;
+  }
+</script>
+
+</body>
+</html>
